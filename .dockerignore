@@ -1,0 +1,8 @@
+node_modules
+.git
+.github
+terraform
+k8s
+kustomize
+DevSecOps
+npm-debug.log

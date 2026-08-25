@@ -1,16 +1,21 @@
-# Node Base Image
-FROM node:12.2.0-alpine
 
-#Working Directry
-WORKDIR /node
+FROM node:20-alpine
 
-#Copy the Code
+# Working directory inside the container
+WORKDIR /app
+
+# Copy only dependency manifests first
+COPY package*.json ./
+
+# Install dependencies — this layer is cached and skipped
+# on rebuilds unless package.json/packcat Dockerfileage-lock.json change
+RUN npm install --production
+
+# Now copy the rest of the app code
 COPY . .
 
-#Install the dependecies
-RUN npm install
-RUN npm run test
+# Document the port the app listens on
 EXPOSE 8000
 
-#Run the code
-CMD ["node","app.js"]
+# Start the app
+CMD ["node", "app.js"]
